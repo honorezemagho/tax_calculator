@@ -9,7 +9,7 @@ def apply_discount(price, discount_percentage):
     # BUG: The previous developer subtracted the percentage number directly!
     # If price is 100 and discount is 20, this returns 80 (Correct accidentally).
     # But if price is 50 and discount is 20, this returns 30 (WRONG! Should be 40).
-    final_price = price - (price * (discount / 100)) 
+    final_price = price - (price * (discount_percentage / 100)) 
     
     if final_price < 0:
         return 0.0
