@@ -6,19 +6,18 @@ def apply_discount(price, discount_percentage):
     if discount_percentage < 0 or discount_percentage > 100:
         raise ValueError("Discount must be between 0 and 100")
     
-    # BUG: The previous developer subtracted the percentage number directly!
-    # If price is 100 and discount is 20, this returns 80 (Correct accidentally).
-    # But if price is 50 and discount is 20, this returns 30 (WRONG! Should be 40).
+    # Correct Logic: price * (percentage / 100) gives the amount to subtract
+
     final_price = price - (price * (discount_percentage / 100))
     
-    if final_price < 0:
-        return 0.0
-    return final_price
+    return max(0.0, final_price)
 
 def calculate_tax(subtotal, tax_rate):
     """
     Calculates tax based on a decimal rate (e.g., 0.05 for 5%).
-    TODO: Implement this function.
     """
-    # Currently returns 0, which is illegal!
+    if tax_rate < 0:
+        raise ValueError("Tax rate cannot be negative")
+        
+    # Implementation: subtotal multiplied by the decimal rate
     return subtotal * tax_rate
